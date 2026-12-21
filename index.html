@@ -1,1 +1,103 @@
 
+
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SWAMIVIO Shopping</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f3f5;font-family:Arial,sans-serif;color:#222}
+header{background:#781943;color:white;text-align:center;padding:22px}
+header h1{margin:0;font-size:30px}
+header p{margin:8px 0 0}
+main{max-width:900px;margin:auto;padding:15px}
+h2{color:#781943}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:white;border-radius:12px;padding:10px;box-shadow:0 2px 8px #ddd}
+.card img{width:100%;height:190px;object-fit:cover;border-radius:8px}
+.card h3{font-size:15px;min-height:36px}
+.price{font-size:20px;font-weight:bold;color:#781943;margin:10px 0}
+button{border:0;border-radius:8px;padding:12px;background:#781943;color:white;font-size:16px;width:100%}
+.panel{background:white;padding:16px;border-radius:12px;margin-top:22px}
+label{display:block;margin-top:12px;font-weight:bold}
+input,select,textarea{width:100%;padding:12px;margin-top:6px;border:1px solid #ccc;border-radius:7px;font-size:16px}
+textarea{min-height:75px}
+#send{background:#168443;margin-top:18px}
+footer{text-align:center;padding:22px;color:#666}
+@media(max-width:360px){.products{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>SWAMIVIO</h1>
+<p>॥ श्री स्वामी समर्थ ॥</p>
+<p>Shop with trust. Grow together.</p>
+</header>
+<main>
+<h2>आमची उत्पादने</h2>
+<div class="products" id="products"></div>
+<section class="panel">
+<h2>ऑर्डर करा</h2>
+<label>उत्पादन निवडा</label>
+<select id="product"></select>
+<label>नग / Quantity</label>
+<input id="qty" type="number" min="1" value="1">
+<label>पूर्ण नाव</label>
+<input id="name" placeholder="तुमचे नाव">
+<label>मोबाईल नंबर</label>
+<input id="mobile" type="tel" maxlength="10" placeholder="10 अंकी नंबर">
+<label>पूर्ण पत्ता</label>
+<textarea id="address" placeholder="घर, गाव, तालुका, जिल्हा"></textarea>
+<label>PIN Code</label>
+<input id="pin" inputmode="numeric" maxlength="6" placeholder="6 अंकी PIN">
+<label>राज्य</label>
+<input id="state" value="Maharashtra">
+<button id="send" onclick="sendOrder()">WhatsApp वर ऑर्डर पाठवा</button>
+<p>स्टॉक, डिलिव्हरी शुल्क आणि अंतिम रक्कम WhatsApp वर निश्चित केली जाईल.</p>
+</section>
+</main>
+<footer>SWAMIVIO © 2026<br>॥ श्री स्वामी समर्थ ॥</footer>
+<script>
+const items=[
+["AXONIT Banarasi Saree Maroon","https://kakiso.com/m/900444-22454c.jpg"],
+["AXONIT Banarasi Saree Navy Blue","https://kakiso.com/m/900452-f4f6b2.jpg"],
+["AXONIT Banarasi Saree Royal Blue","https://kakiso.com/m/900460-459776.jpg"],
+["AXONIT Banarasi Saree Rani","https://kakiso.com/m/900466-0389f7.jpg"],
+["AXONIT Banarasi Saree Red","https://kakiso.com/m/900471-b7f5be.jpg"],
+["AXONIT Banarasi Saree Wine","https://kakiso.com/m/900479-40bde9.jpg"]
+];
+const grid=document.getElementById("products");
+const select=document.getElementById("product");
+items.forEach((item,i)=>{
+let option=document.createElement("option");
+option.value=i;option.textContent=item[0];select.appendChild(option);
+let card=document.createElement("div");
+card.className="card";
+let img=document.createElement("img");
+img.src=item[1];img.alt=item[0];img.loading="lazy";
+let title=document.createElement("h3");title.textContent=item[0];
+let price=document.createElement("div");price.className="price";price.textContent="₹374";
+let btn=document.createElement("button");btn.textContent="ऑर्डर करा";
+btn.onclick=()=>{select.value=i;document.querySelector(".panel").scrollIntoView({behavior:"smooth"});};
+card.append(img,title,price,btn);grid.appendChild(card);
+});
+function sendOrder(){
+let i=Number(select.value);
+let qty=Number(document.getElementById("qty").value);
+let name=document.getElementById("name").value.trim();
+let mobile=document.getElementById("mobile").value.trim();
+let address=document.getElementById("address").value.trim();
+let pin=document.getElementById("pin").value.trim();
+let state=document.getElementById("state").value.trim();
+if(!name||!/^[0-9]{10}$/.test(mobile)||!address||!/^[0-9]{6}$/.test(pin)||!state||!Number.isInteger(qty)||qty<1){
+alert("कृपया सर्व माहिती योग्य भरा.");return;
+}
+let msg="SWAMIVIO ORDER\nProduct: "+items[i][0]+"\nPrice: ₹374\nQuantity: "+qty+"\nProduct total: ₹"+(374*qty)+"\nName: "+name+"\nMobile: "+mobile+"\nAddress: "+address+"\nPIN: "+pin+"\nState: "+state+"\nकृपया उपलब्धता, डिलिव्हरी शुल्क आणि अंतिम रक्कम कळवा.";
+window.open("https://wa.me/919172671015?text="+encodeURIComponent(msg),"_blank");
+}
+</script>
+</body>
+</html>
+
