@@ -1,97 +1,65 @@
-
-
 <!DOCTYPE html>
 <html lang="mr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SWAMIVIO Shopping</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SWAMIVIO</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f7f3f5;font-family:Arial,sans-serif;color:#222}
-header{background:#781943;color:white;text-align:center;padding:22px}
-header h1{margin:0;font-size:30px}
-header p{margin:8px 0 0}
-main{max-width:900px;margin:auto;padding:15px}
-h2{color:#781943}
-.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.card{background:white;border-radius:12px;padding:10px;box-shadow:0 2px 8px #ddd}
-.card img{width:100%;height:190px;object-fit:cover;border-radius:8px}
-.card h3{font-size:15px;min-height:36px}
-.price{font-size:20px;font-weight:bold;color:#781943;margin:10px 0}
-button{border:0;border-radius:8px;padding:12px;background:#781943;color:white;font-size:16px;width:100%}
-.panel{background:white;padding:16px;border-radius:12px;margin-top:22px}
-label{display:block;margin-top:12px;font-weight:bold}
-input,select,textarea{width:100%;padding:12px;margin-top:6px;border:1px solid #ccc;border-radius:7px;font-size:16px}
-textarea{min-height:75px}
-#send{background:#168443;margin-top:18px}
-footer{text-align:center;padding:22px;color:#666}
-@media(max-width:360px){.products{grid-template-columns:1fr}}
+body{margin:0;background:#f5f3f8;color:#252033;font-family:Arial,sans-serif;padding-bottom:75px}
+header{background:linear-gradient(120deg,#48116f,#8125a6);color:white;padding:20px 16px;text-align:center}
+.logo{font-size:30px;font-weight:900;letter-spacing:2px}
+header p{margin:7px 0 0;font-size:13px}
+main{max-width:650px;margin:auto;padding:15px}
+.search{width:100%;padding:14px;border:1px solid #ddd;border-radius:25px;font-size:15px;background:white}
+.banner{margin-top:17px;padding:24px 18px;border-radius:17px;background:linear-gradient(120deg,#53127d,#a044c1);color:white}
+.banner h2{margin:0 0 10px;font-size:23px}
+.banner p{font-size:14px;line-height:1.5}
+h3{color:#57177d;margin-top:23px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}
+.cat{background:white;border-radius:13px;padding:15px 3px;font-size:12px;box-shadow:0 2px 7px #ddd}
+.cat span{display:block;font-size:25px;margin-bottom:7px}
+.empty{background:white;border-radius:14px;padding:25px 12px;text-align:center;color:#777}
+footer{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:11px 3px;color:#5b247b;font-size:12px}
+footer span{text-align:center}
+footer b{display:block;font-size:20px;margin-bottom:3px}
 </style>
 </head>
 <body>
 <header>
-<h1>SWAMIVIO</h1>
+<div class="logo">SWAMIVIO</div>
 <p>॥ श्री स्वामी समर्थ ॥</p>
 <p>Shop with trust. Grow together.</p>
 </header>
 <main>
-<h2>आमची उत्पादने</h2>
-<div class="products" id="products"></div>
-<section class="panel">
-<h2>ऑर्डर करा</h2>
-<label>उत्पादन निवडा</label>
-<select id="product"></select>
-<label>नग / Quantity</label>
-<input id="qty" type="number" min="1" value="1">
-<label>पूर्ण नाव</label>
-<input id="name" placeholder="तुमचे नाव">
-<label>मोबाईल नंबर</label>
-<input id="mobile" type="tel" maxlength="10" placeholder="10 अंकी नंबर">
-<label>पूर्ण पत्ता</label>
-<textarea id="address" placeholder="घर, गाव, तालुका, जिल्हा"></textarea>
-<label>PIN Code</label>
-<input id="pin" inputmode="numeric" maxlength="6" placeholder="6 अंकी PIN">
-<label>राज्य</label>
-<input id="state" value="Maharashtra">
-<button id="send" onclick="sendOrder()">WhatsApp वर ऑर्डर पाठवा</button>
-<p>स्टॉक, डिलिव्हरी शुल्क आणि अंतिम रक्कम WhatsApp वर निश्चित केली जाईल.</p>
+<input class="search" placeholder="🔍 उत्पादने शोधा..." />
+<section class="banner">
+<h2>स्वागत आहे SWAMIVIO मध्ये!</h2>
+<p>विश्वासाने खरेदी करा. उत्तम उत्पादने आणि उत्तम सेवा.</p>
+<strong>॥ श्री स्वामी समर्थ ॥</strong>
 </section>
+
+<h3>कॅटेगरी निवडा</h3>
+<div class="categories">
+<div class="cat"><span>👗</span>Fashion</div>
+<div class="cat"><span>🏠</span>Home</div>
+<div class="cat"><span>💄</span>Beauty</div>
+<div class="cat"><span>🛍️</span>Other</div>
+</div>
+
+<h3>आमची उत्पादने</h3>
+<div class="empty">
+<p style="font-size:35px;margin:0">🛍️</p>
+<strong>लवकरच उत्पादने उपलब्ध होतील</strong>
+<p>SWAMIVIO सोबत खरेदीचा आनंद घ्या.</p>
+</div>
 </main>
-<footer>SWAMIVIO © 2026<br>॥ श्री स्वामी समर्थ ॥</footer>
-<script>
-const items=[
-];
-const grid=document.getElementById("products");
-const select=document.getElementById("product");
-items.forEach((item,i)=>{
-let option=document.createElement("option");
-option.value=i;option.textContent=item[0];select.appendChild(option);
-let card=document.createElement("div");
-card.className="card";
-let img=document.createElement("img");
-img.src=item[1];img.alt=item[0];img.loading="lazy";
-let title=document.createElement("h3");title.textContent=item[0];
-let price=document.createElement("div");price.className="price";price.textContent="₹374";
-let btn=document.createElement("button");btn.textContent="ऑर्डर करा";
-btn.onclick=()=>{select.value=i;document.querySelector(".panel").scrollIntoView({behavior:"smooth"});};
-card.append(img,title,price,btn);grid.appendChild(card);
-});
-function sendOrder(){
-let i=Number(select.value);
-let qty=Number(document.getElementById("qty").value);
-let name=document.getElementById("name").value.trim();
-let mobile=document.getElementById("mobile").value.trim();
-let address=document.getElementById("address").value.trim();
-let pin=document.getElementById("pin").value.trim();
-let state=document.getElementById("state").value.trim();
-if(!name||!/^[0-9]{10}$/.test(mobile)||!address||!/^[0-9]{6}$/.test(pin)||!state||!Number.isInteger(qty)||qty<1){
-alert("कृपया सर्व माहिती योग्य भरा.");return;
-}
-let msg="SWAMIVIO ORDER\nProduct: "+items[i][0]+"\nPrice: ₹374\nQuantity: "+qty+"\nProduct total: ₹"+(374*qty)+"\nName: "+name+"\nMobile: "+mobile+"\nAddress: "+address+"\nPIN: "+pin+"\nState: "+state+"\nकृपया उपलब्धता, डिलिव्हरी शुल्क आणि अंतिम रक्कम कळवा.";
-window.open("https://wa.me/919172671015?text="+encodeURIComponent(msg),"_blank");
-}
-</script>
+<footer>
+<span><b>⌂</b>Home</span>
+<span><b>▦</b>Categories</span>
+<span><b>🛒</b>Cart</span>
+<span><b>♙</b>Profile</span>
+</footer>
 </body>
 </html>
 
